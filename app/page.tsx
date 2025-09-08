@@ -17,6 +17,7 @@ import {
 } from "react-icons/io";
 import { IoClose, IoStatsChart } from "react-icons/io5";
 import { guessResults } from "@/assets/data";
+import Link from "next/link";
 
 export default function Home() {
 	const [champs, setChamps] = useState<Champion[]>();
@@ -677,9 +678,9 @@ export default function Home() {
 							alt="Kobuko"
 							width={440}
 							height={319}
-							style={{ position: "absolute", zIndex: -1 }}
+							className="absolute z-10"
 						/>
-						<div className="flex flex-col h-[614px] w-[440px] items-center rounded-2xl relative p-2 font-[Beatrice-Medium]">
+						<div className="flex flex-col h-[614px] w-[440px] items-center rounded-2xl relative p-2 font-[Beatrice-Medium] z-20">
 							<span className="text-5xl font-[Beatrice-Extrabold] mt-6">
 								VICTORY
 							</span>
@@ -837,6 +838,20 @@ export default function Home() {
 						</div>
 					</div>
 				)}
+				<div
+					className={`absolute block bottom-30 sm:bottom-20 w-80 p-4 bg-[#31217D]/55 rounded-2xl text-white font-[Beatrice-Extrabold] ${
+						guesses.length !== 0 ? "hidden" : ""
+					}`}
+				>
+					Huge shoutout to VIT Frodan for playing my game! Please
+					check him out at{" "}
+					<Link
+						href={"https://www.twitch.tv/frodan"}
+						className="text-[#4C6FFA]"
+					>
+						twitch.tv/frodan
+					</Link>
+				</div>
 
 				{finished && !resultsClosed && answer && (
 					<div className="top-0 left-0 w-screen h-screen bg-black/50 flex flex-col items-center justify-center text-center backdrop-blur-md fixed text-white font-[Beatrice-Medium]">
