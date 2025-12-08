@@ -17,7 +17,6 @@ import {
 } from "react-icons/io";
 import { IoClose, IoStatsChart } from "react-icons/io5";
 import { guessResults } from "@/assets/data";
-import Link from "next/link";
 
 export default function Home() {
 	const [champs, setChamps] = useState<Champion[]>();
@@ -745,7 +744,15 @@ export default function Home() {
 									className="grid grid-cols-6 gap-2 mb-3 p-2 sm:p-4 bg-[#31217D]/55 rounded-2xl text-white"
 									key={guess}
 								>
-									<div className="w-12 sm:w-20 h-12 sm:h-20 flex flex-row items-center justify-center rounded-lg sm:rounded-2xl overflow-hidden">
+									<div
+										className={`w-12 sm:w-20 h-12 sm:h-20 flex flex-row items-center justify-center rounded-lg sm:rounded-2xl overflow-hidden ${
+											hintsEnabled
+												? answer.name == name
+													? "border-4 border-[#A3C751]"
+													: "border-4 border-[#E25C5C]"
+												: ""
+										}`}
+									>
 										<Image
 											src={`https://agsrvobraxzuakdshjqm.supabase.co/storage/v1/object/public/images/Set%20${set}/Set${set}-${name}.webp`}
 											alt="Champion Icon"
@@ -839,18 +846,11 @@ export default function Home() {
 					</div>
 				)}
 				<div
-					className={`absolute block bottom-30 sm:bottom-20 w-80 p-4 bg-[#31217D]/55 rounded-2xl text-white font-[Beatrice-Extrabold] ${
+					className={`absolute block bottom-30 sm:bottom-20 p-4 bg-[#31217D]/55 rounded-2xl text-xl text-white font-[Beatrice-Extrabold] text-center ${
 						guesses.length !== 0 ? "hidden" : ""
 					}`}
 				>
-					Huge shoutout to VIT Frodan for playing my game! Please
-					check him out at{" "}
-					<Link
-						href={"https://www.twitch.tv/frodan"}
-						className="text-[#4C6FFA]"
-					>
-						twitch.tv/frodan
-					</Link>
+					Now including Set 16!
 				</div>
 
 				{finished && !resultsClosed && answer && (

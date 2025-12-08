@@ -31,9 +31,15 @@ export default function Tile({
 			className={`relative w-12 h-12 sm:w-20 text-[10px] sm:text-base sm:h-20 flex flex-col items-center justify-center rounded-lg sm:rounded-2xl text-center font-[Beatrice-Medium] z-0 cursor-default ${
 				guess === correctValue
 					? "bg-[#A3C751]"
-					: Array.isArray(guess) &&
-					  Array.isArray(correctValue) &&
-					  guess.some((element) => correctValue.includes(element))
+					: (Array.isArray(guess) &&
+							Array.isArray(correctValue) &&
+							guess.some((element) =>
+								correctValue.includes(element)
+							)) ||
+					  (typeof guess === "number" &&
+							typeof correctValue === "number" &&
+							guess - correctValue < 1 &&
+							guess - correctValue > -1)
 					? "bg-[#FFB131]"
 					: "bg-[#E25C5C]"
 			}`}
