@@ -746,11 +746,9 @@ export default function Home() {
 								>
 									<div
 										className={`w-12 sm:w-20 h-12 sm:h-20 flex flex-row items-center justify-center rounded-lg sm:rounded-2xl overflow-hidden ${
-											hintsEnabled
-												? answer.name == name
-													? "border-4 border-[#A3C751]"
-													: "border-4 border-[#E25C5C]"
-												: ""
+											answer.name == name
+												? "border-4 border-[#A3C751]"
+												: "border-4 border-[#E25C5C]"
 										}`}
 									>
 										<Image
